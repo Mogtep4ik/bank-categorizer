@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Категоризация банковской выписки</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#222}
+  h1{font-size:1.4rem}
+  button,input{font:inherit;padding:.5rem .9rem;margin:.2rem 0}
+  button{cursor:pointer;background:#2563eb;color:#fff;border:0;border-radius:6px}
+  table{border-collapse:collapse;width:100%;margin-top:1rem;font-size:.9rem}
+  td,th{border:1px solid #ddd;padding:.35rem .5rem;text-align:left}
+  th{background:#f3f4f6}
+  .neg{color:#b91c1c}.pos{color:#15803d}
+  .pill{background:#eef2ff;border-radius:999px;padding:.1rem .55rem;font-size:.8rem}
+  .stats{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:1rem;margin-top:1rem;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>Категоризация банковской выписки</h1>
+<p>Загрузи CSV (колонки: id, date, description, amount) или нажми «Демо» — прогоним встроенную синтетическую выписку.</p>
+<input type="file" id="file" accept=".csv">
+<button onclick="upload()">Категоризировать</button>
+<button onclick="runDemo()">Демо на синтетике</button>
+<div id="out"></div>
+<script>
+async function runDemo(){ render(await (await fetch('/demo')).json()); }
+async function upload(){
+  const f = document.getElementById('file').files[0];
+  if(!f){ alert('Выбери CSV-файл'); return; }
+  const fd = new FormData(); fd.append('file', f);
+  render(await (await fetch('/categorize', {method:'POST', body:fd})).json());
+}
+function render(d){
+  const s = d.stats;
+  let html = `<div class="stats">Транзакций: ${s.total} · правилами: ${s.by_rules} · через LLM: ${s.by_llm}
+Токены: prompt ${s.prompt_tokens} + completion ${s.completion_tokens} = ${s.total_tokens} (вызовов LLM: ${s.llm_calls})
+Оценка стоимости при облачном API: ~$${s.est_cost_usd}</div>`;
+  html += '<h3>Расходы по категориям</h3><table><tr><th>Категория</th><th>Сумма, ₽</th></tr>';
+  for(const [c,v] of Object.entries(d.spend_by_category)) html += `<tr><td>${c}</td><td>${v.toLocaleString('ru')}</td></tr>`;
+  html += '</table><h3>Транзакции</h3><table><tr><th>Дата</th><th>Описание</th><th>Сумма</th><th>Категория</th><th>Метод</th></tr>';
+  for(const t of d.transactions) html += `<tr><td>${t.date}</td><td>${t.description}</td>
+    <td class="${t.amount<0?'neg':'pos'}">${t.amount.toLocaleString('ru')}</td>
+    <td><span class="pill">${t.category}</span></td><td>${t.method}</td></tr>`;
+  document.getElementById('out').innerHTML = html + '</table>';
+}
+</script>
+</body>
+</html>
