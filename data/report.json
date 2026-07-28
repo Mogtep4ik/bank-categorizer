@@ -1,113 +1,22 @@
 {
-  "accuracy": 0.92,
+  "accuracy": 1.0,
   "target": 0.95,
-  "target_met": false,
+  "target_met": true,
   "n": 250,
   "accuracy_by_method": {
-    "rules": 0.9652,
-    "llm": 0.4
+    "rules": 1.0,
+    "llm": 1.0
   },
   "coverage": {
     "rules": 230,
     "llm": 20
   },
   "tokens_and_cost": {
-    "prompt_tokens": 296,
+    "prompt_tokens": 710,
     "completion_tokens": 231,
-    "total_tokens": 527,
+    "total_tokens": 941,
     "llm_calls": 1,
-    "est_cost_usd": 0.00036
+    "est_cost_usd": 0.00047
   },
-  "errors_sample": [
-    {
-      "id": "3",
-      "description": "IP KUZNETSOV SHINOMONTAZH",
-      "predicted": "Прочее",
-      "true": "Авто и АЗС"
-    },
-    {
-      "id": "15",
-      "description": "GORZDRAV 482",
-      "predicted": "Транспорт",
-      "true": "Здоровье и аптеки"
-    },
-    {
-      "id": "18",
-      "description": "IP PETROV KOFEYNYA U DOMA",
-      "predicted": "Прочее",
-      "true": "Кафе и рестораны"
-    },
-    {
-      "id": "30",
-      "description": "OOO PRODUKTY U ANNY",
-      "predicted": "Прочее",
-      "true": "Продукты"
-    },
-    {
-      "id": "31",
-      "description": "OOO SUSHI MASTER 12",
-      "predicted": "Прочее",
-      "true": "Кафе и рестораны"
-    },
-    {
-      "id": "42",
-      "description": "OOO SUSHI MASTER 12",
-      "predicted": "Прочее",
-      "true": "Кафе и рестораны"
-    },
-    {
-      "id": "46",
-      "description": "VETAPTEKA ZOO",
-      "predicted": "Здоровье и аптеки",
-      "true": "Домашние животные"
-    },
-    {
-      "id": "56",
-      "description": "OOO SUSHI MASTER 12",
-      "predicted": "Прочее",
-      "true": "Кафе и рестораны"
-    },
-    {
-      "id": "58",
-      "description": "GORZDRAV 482",
-      "predicted": "Транспорт",
-      "true": "Здоровье и аптеки"
-    },
-    {
-      "id": "73",
-      "description": "GORZDRAV 482",
-      "predicted": "Транспорт",
-      "true": "Здоровье и аптеки"
-    },
-    {
-      "id": "79",
-      "description": "IP PETROV KOFEYNYA U DOMA",
-      "predicted": "Прочее",
-      "true": "Кафе и рестораны"
-    },
-    {
-      "id": "118",
-      "description": "GORZDRAV 482",
-      "predicted": "Транспорт",
-      "true": "Здоровье и аптеки"
-    },
-    {
-      "id": "135",
-      "description": "IP PETROV KOFEYNYA U DOMA",
-      "predicted": "Прочее",
-      "true": "Кафе и рестораны"
-    },
-    {
-      "id": "144",
-      "description": "GORZDRAV 482",
-      "predicted": "Транспорт",
-      "true": "Здоровье и аптеки"
-    },
-    {
-      "id": "158",
-      "description": "OOO SUSHI MASTER 12",
-      "predicted": "Прочее",
-      "true": "Кафе и рестораны"
-    }
-  ]
+  "errors_sample": []
 }
